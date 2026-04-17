@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TezTap - Müvəqqəti İş Platforması</title>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <span class="brand-text">Tez<span>Tap</span></span>
+            </a>
+            
+            <button class="menu-toggle" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            
+            <ul class="navbar-menu" id="navMenu">
+                <li><a href="index.html" class="active"><i class="fa-solid fa-house"></i> Ana Səhifə</a></li>
+                <li><a href="jobs.html"><i class="fa-solid fa-briefcase"></i> Elanlar</a></li>
+                <li id="nav-dashboard" style="display:none;">
+                    <a href="dashboard.html"><i class="fa-solid fa-gauge-high"></i> Panel</a>
+                </li>
+                <li id="nav-postjob" style="display:none;">
+                    <a href="post-job.html"><i class="fa-solid fa-plus"></i> Elan Yerləşdir</a>
+                </li>
+                <li id="nav-login">
+                    <a href="login.html" class="nav-btn-outline">
+                        <i class="fa-solid fa-right-to-bracket"></i> Daxil ol
+                    </a>
+                </li>
+                <li id="nav-register">
+                    <a href="register.html" class="nav-btn">
+                        <i class="fa-solid fa-user-plus"></i> Qeydiyyat
+                    </a>
+                </li>
+                <li id="nav-user" style="display:none;">
+                    <div class="user-menu">
+                        <div class="user-avatar" id="navUserAvatar">U</div>
+                        <div class="user-info-wrap">
+                            <div class="user-name" id="navUserName"></div>
+                            <span class="user-role-badge" id="navUserRole"></span>
+                        </div>
+                        <button class="btn-logout" onclick="logout()" title="Çıxış">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                        </button>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero">
+        <div class="hero-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+        
+        <div class="hero-container">
+            <div class="hero-content" data-aos="fade-right" data-aos-duration="800">
+                <div class="hero-badge">
+                    <i class="fa-solid fa-fire"></i>
+                    <span>Azərbaycanın #1 müvəqqəti iş platforması</span>
+                </div>
+                
+                <h1 class="hero-title">
+                    Müvəqqəti işinizi <br>
+                    <span class="text-gradient">TezTap</span> ilə tapın!
+                </h1>
+                
+                <p class="hero-desc">
+                    Aşbaz, Barmen, Ofisiant və digər sahələrdə dərhal iş tapın. 
+                    Yüzlərlə işəgötürən sizi gözləyir.
+                </p>
+                
+                <div class="hero-buttons">
+                    <a href="jobs.html" class="btn btn-primary">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        İş Axtar
+                    </a>
+                    <a href="register.html" class="btn btn-outline-white">
+                        <i class="fa-solid fa-user-plus"></i>
+                        Qeydiyyatdan keç
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-num" id="heroStatJobs">60+</div>
+                        <div class="hero-stat-label">Aktiv Elan</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-num" id="heroStatUsers">1K+</div>
+                        <div class="hero-stat-label">İstifadəçi</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-num">95%</div>
+                        <div class="hero-stat-label">Məmnunluq</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-image" data-aos="fade-left" data-aos-duration="800">
+                <div class="hero-image-wrap">
+                    <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=600&h=700&fit=crop" 
+                         alt="Aşbaz" class="hero-main-img">
+                    
+                    <!-- Floating Cards -->
+                    <div class="floating-card card-1">
+                        <div class="fc-icon" style="background: var(--teal-light); color: var(--teal);">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                        <div>
+                            <div class="fc-title">Yeni elan!</div>
+                            <div class="fc-text">2 dəqiqə əvvəl</div>
+                        </div>
+                    </div>
+                    
+                    <div class="floating-card card-2">
+                        <div class="fc-icon" style="background: #e0f2fe; color: var(--sky);">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <div>
+                            <div class="fc-title">Müraciət qəbul edildi</div>
+                            <div class="fc-text">Şəhriyar Restaurant</div>
+                        </div>
+                    </div>
+                    
+                    <div class="floating-card card-3">
+                        <div class="fc-icon" style="background: #fef3c7; color: #d97706;">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <div>
+                            <div class="fc-title">5.0 reytinq</div>
+                            <div class="fc-text">486 rəy</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== STATS BAR ===== -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-num" id="statJobs">60+</div>
+                        <div class="stat-label">Aktiv Elan</div>
+                    </div>
+                </div>
+                <div class="stat-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #38bdf8, #0ea5e9);">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-num" id="statWorkers">1K+</div>
+                        <div class="stat-label">Qeydiyyatlı İşçi</div>
+                    </div>
+                </div>
+                <div class="stat-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #34d399, #10b981);">
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-num" id="statEmployers">50+</div>
+                        <div class="stat-label">İşəgötürən</div>
+                    </div>
+                </div>
+                <div class="stat-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #fbbf24, #f59e0b);">
+                        <i class="fa-solid fa-handshake"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-num">1200+</div>
+                        <div class="stat-label">Tamamlanmış İş</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CATEGORIES ===== -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">
+                    <i class="fa-solid fa-grip"></i> Kateqoriyalar
+                </span>
+                <h2 class="section-title">İş Sahələri</h2>
+                <p class="section-desc">Sahənizə uyğun iş elanlarını kəşf edin</p>
+            </div>
+
+            <div class="categories-grid">
+                <div class="category-card" onclick="goToCategory('Aşbaz')" data-aos="zoom-in" data-aos-delay="0">
+                    <div class="cat-icon-wrap">
+                        <i class="fa-solid fa-utensils"></i>
+                    </div>
+                    <h3 class="cat-name">Aşbaz</h3>
+                    <p class="cat-count" id="catAsbaz">60+ elan</p>
+                    <span class="cat-link">Bax <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+
+                <div class="category-card" onclick="goToCategory('Barmen')" data-aos="zoom-in" data-aos-delay="50">
+                    <div class="cat-icon-wrap" style="background: linear-gradient(135deg, #38bdf8, #0284c7);">
+                        <i class="fa-solid fa-martini-glass"></i>
+                    </div>
+                    <h3 class="cat-name">Barmen</h3>
+                    <p class="cat-count" id="catBarmen">50+ elan</p>
+                    <span class="cat-link">Bax <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+
+                <div class="category-card" onclick="goToCategory('Barmen köməkçisi')" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="cat-icon-wrap" style="background: linear-gradient(135deg, #67e8f9, #06b6d4);">
+                        <i class="fa-solid fa-glass-water"></i>
+                    </div>
+                    <h3 class="cat-name">Barmen köm.</h3>
+                    <p class="cat-count" id="catBarmenKom">30+ elan</p>
+                    <span class="cat-link">Bax <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+
+                <div class="category-card" onclick="goToCategory('Ofisiant')" data-aos="zoom-in" data-aos-delay="150">
+                    <div class="cat-icon-wrap" style="background: linear-gradient(135deg, #5eead4, #14b8a6);">
+                        <i class="fa-solid fa-plate-wheat"></i>
+                    </div>
+                    <h3 class="cat-name">Ofisiant</h3>
+                    <p class="cat-count" id="catOfisiant">50+ elan</p>
+                    <span class="cat-link">Bax <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+
+                <div class="category-card" onclick="goToCategory('Aşbaz köməkçisi')" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="cat-icon-wrap" style="background: linear-gradient(135deg, #7dd3fc, #0369a1);">
+                        <i class="fa-solid fa-kitchen-set"></i>
+                    </div>
+                    <h3 class="cat-name">Aşbaz köm.</h3>
+                    <p class="cat-count" id="catAsbazKom">10+ elan</p>
+                    <span class="cat-link">Bax <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+
+                <div class="category-card" onclick="goToCategory('Qəhvə ustası (Barista)')" data-aos="zoom-in" data-aos-delay="250">
+                    <div class="cat-icon-wrap" style="background: linear-gradient(135deg, #2dd4bf, #0d9488);">
+                        <i class="fa-solid fa-mug-hot"></i>
+                    </div>
+                    <h3 class="cat-name">Barista</h3>
+                    <p class="cat-count" id="catBarista">10+ elan</p>
+                    <span class="cat-link">Bax <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+
+                <div class="category-card" onclick="goToCategory('Bulaşıqçı')" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="cat-icon-wrap" style="background: linear-gradient(135deg, #93c5fd, #2563eb);">
+                        <i class="fa-solid fa-soap"></i>
+                    </div>
+                    <h3 class="cat-name">Qabyuyan</h3>
+                    <p class="cat-count" id="catBulasiqci">10+ elan</p>
+                    <span class="cat-link">Bax <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+
+                <div class="category-card" onclick="goToCategory('Host/Hostess')" data-aos="zoom-in" data-aos-delay="350">
+                    <div class="cat-icon-wrap" style="background: linear-gradient(135deg, #a5f3fc, #0891b2);">
+                        <i class="fa-solid fa-bell-concierge"></i>
+                    </div>
+                    <h3 class="cat-name">Host/Hostess</h3>
+                    <p class="cat-count" id="catHost">5 elan</p>
+                    <span class="cat-link">Bax <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+
+                <div class="category-card" onclick="goToCategory('Konditer')" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="cat-icon-wrap" style="background: linear-gradient(135deg, #6ee7b7, #059669);">
+                        <i class="fa-solid fa-cake-candles"></i>
+                    </div>
+                    <h3 class="cat-name">Konditer</h3>
+                    <p class="cat-count" id="catKonditer">3 elan</p>
+                    <span class="cat-link">Bax <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+
+                <div class="category-card" onclick="goToCategory('Mətbəx rəhbəri')" data-aos="zoom-in" data-aos-delay="450">
+                    <div class="cat-icon-wrap" style="background: linear-gradient(135deg, #4ade80, #16a34a);">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <h3 class="cat-name">Mətbəx rəhbəri</h3>
+                    <p class="cat-count" id="catMetbex">2 elan</p>
+                    <span class="cat-link">Bax <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="section how-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">
+                    <i class="fa-solid fa-rocket"></i> Necə işləyir
+                </span>
+                <h2 class="section-title">3 Sadə Addımda</h2>
+                <p class="section-desc">Tez və rahat şəkildə işinizi tapın</p>
+            </div>
+
+            <div class="steps-wrapper">
+                <div class="step-item" data-aos="fade-up" data-aos-delay="0">
+                    <div class="step-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=400&h=300&fit=crop" alt="Qeydiyyat">
+                        <div class="step-num">01</div>
+                    </div>
+                    <div class="step-icon-circle">
+                        <i class="fa-solid fa-user-plus"></i>
+                    </div>
+                    <h3 class="step-title">Qeydiyyatdan keçin</h3>
+                    <p class="step-desc">İşçi və ya İşəgötürən olaraq pulsuz hesab yaradın</p>
+                </div>
+
+                <div class="step-item" data-aos="fade-up" data-aos-delay="150">
+                    <div class="step-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=400&h=300&fit=crop" alt="Axtar">
+                        <div class="step-num">02</div>
+                    </div>
+                    <div class="step-icon-circle" style="background: linear-gradient(135deg, var(--sky), var(--sky-dark));">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                    <h3 class="step-title">Axtarın və ya yerləşdirin</h3>
+                    <p class="step-desc">İşçilər iş axtarır, işəgötürənlər elan yerləşdirir</p>
+                </div>
+
+                <div class="step-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="step-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=400&h=300&fit=crop" alt="Razılaşma">
+                        <div class="step-num">03</div>
+                    </div>
+                    <div class="step-icon-circle" style="background: linear-gradient(135deg, #34d399, #10b981);">
+                        <i class="fa-solid fa-handshake"></i>
+                    </div>
+                    <h3 class="step-title">Razılaşın və başlayın</h3>
+                    <p class="step-desc">Müraciət edin, əlaqə qurun və işə başlayın!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FEATURES ===== -->
+    <section class="section">
+        <div class="container">
+            <div class="features-grid">
+                <div class="features-image" data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=600&h=700&fit=crop" alt="Komanda">
+                    <div class="features-img-badge">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <div>
+                            <div class="badge-title">Etibarlı</div>
+                            <div class="badge-text">Yoxlanılmış işəgötürənlər</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="features-content" data-aos="fade-left">
+                    <span class="section-tag">
+                        <i class="fa-solid fa-sparkles"></i> Üstünlüklər
+                    </span>
+                    <h2 class="features-title">
+                        Niyə <span class="text-gradient">TezTap</span> seçilir?
+                    </h2>
+                    <p class="features-desc">
+                        Bizim platforma vasitəsilə dəqiqələr ərzində uyğun iş və ya işçi tapa bilərsiniz.
+                    </p>
+
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <div>
+                                <h4>Sürətli Müraciət</h4>
+                                <p>Bir kliklə müraciət edin və dərhal cavab alın</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-icon" style="background: linear-gradient(135deg, var(--sky-light), var(--sky));">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <div>
+                                <h4>Etibarlı Platforma</h4>
+                                <p>Bütün işəgötürənlər yoxlanılmış və təsdiqlənmişdir</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-icon" style="background: linear-gradient(135deg, #6ee7b7, #10b981);">
+                                <i class="fa-solid fa-money-bill-wave"></i>
+                            </div>
+                            <div>
+                                <h4>Pulsuz İstifadə</h4>
+                                <p>Heç bir gizli ödəniş yoxdur, tamamilə pulsuzdur</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-icon" style="background: linear-gradient(135deg, #fcd34d, #f59e0b);">
+                                <i class="fa-solid fa-headset"></i>
+                            </div>
+                            <div>
+                                <h4>24/7 Dəstək</h4>
+                                <p>Komandamız hər zaman sizin yanınızdadır</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== LATEST JOBS ===== -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">
+                    <i class="fa-solid fa-fire"></i> Son Elanlar
+                </span>
+                <h2 class="section-title">Yeni İmkanlar</h2>
+                <p class="section-desc">Ən yeni iş elanları ilə tanış olun</p>
+            </div>
+
+            <div class="jobs-grid" id="latestJobs"></div>
+
+            <div class="text-center" style="margin-top: 40px;">
+                <a href="jobs.html" class="btn btn-primary">
+                    Bütün Elanları Gör <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">
+                    <i class="fa-solid fa-quote-left"></i> Rəylər
+                </span>
+                <h2 class="section-title">İstifadəçilərimiz Nə Deyir?</h2>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="test-rating">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="test-text">
+                        "TezTap sayəsində 1 gün ərzində toy məclisi üçün aşbaz tapdım. 
+                        Çox rahat və sürətli platformadır."
+                    </p>
+                    <div class="test-author">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop" alt="">
+                        <div>
+                            <div class="ta-name">Əli Məmmədov</div>
+                            <div class="ta-role">Restoran sahibi</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="150">
+                    <div class="test-rating">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="test-text">
+                        "Tələbə kimi həftə sonları əlavə qazanmaq üçün ideal yerdir. 
+                        Hər həftə yeni elanlar var."
+                    </p>
+                    <div class="test-author">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop" alt="">
+                        <div>
+                            <div class="ta-name">Nigar Hüseynova</div>
+                            <div class="ta-role">Barista / Tələbə</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="test-rating">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="test-text">
+                        "Otelimiz üçün daimi olaraq müvəqqəti işçilər tapırıq. 
+                        Komanda çox peşəkardır, tövsiyə edirəm!"
+                    </p>
+                    <div class="test-author">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop" alt="">
+                        <div>
+                            <div class="ta-name">Rəşad Quliyev</div>
+                            <div class="ta-role">Otel meneceri</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-card" data-aos="zoom-in">
+                <div class="cta-content">
+                    <h2 class="cta-title">İşinizə bu gün başlayın!</h2>
+                    <p class="cta-desc">
+                        Pulsuz qeydiyyatdan keçin və yüzlərlə imkana çıxış əldə edin
+                    </p>
+                    <div class="cta-buttons">
+                        <a href="register.html" class="btn btn-white">
+                            <i class="fa-solid fa-user-plus"></i> Pulsuz Qeydiyyat
+                        </a>
+                        <a href="jobs.html" class="btn btn-outline-white">
+                            <i class="fa-solid fa-briefcase"></i> Elanlara Bax
+                        </a>
+                    </div>
+                </div>
+                <div class="cta-image">
+                    <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=400&h=400&fit=crop" alt="">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand-col">
+                    <div class="footer-brand">
+                        <div class="brand-icon">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <span>Tez<span style="color: var(--teal-light);">Tap</span></span>
+                    </div>
+                    <p class="footer-desc">
+                        TezTap — Azərbaycanın aparıcı müvəqqəti iş platforması. 
+                        Restoran, kafe və otel sektorunda yeni karyera imkanları.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Platforma</h4>
+                    <ul>
+                        <li><a href="index.html"><i class="fa-solid fa-chevron-right"></i> Ana Səhifə</a></li>
+                        <li><a href="jobs.html"><i class="fa-solid fa-chevron-right"></i> Elanlar</a></li>
+                        <li><a href="register.html"><i class="fa-solid fa-chevron-right"></i> Qeydiyyat</a></li>
+                        <li><a href="login.html"><i class="fa-solid fa-chevron-right"></i> Giriş</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Kateqoriyalar</h4>
+                    <ul>
+                        <li><a href="jobs.html?category=Aşbaz"><i class="fa-solid fa-chevron-right"></i> Aşbaz</a></li>
+                        <li><a href="jobs.html?category=Barmen"><i class="fa-solid fa-chevron-right"></i> Barmen</a></li>
+                        <li><a href="jobs.html?category=Ofisiant"><i class="fa-solid fa-chevron-right"></i> Ofisiant</a></li>
+                        <li><a href="jobs.html?category=Qəhvə ustası (Barista)"><i class="fa-solid fa-chevron-right"></i> Barista</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Əlaqə</h4>
+                    <ul class="contact-list">
+                        <li>
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>info@teztap.az</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            <span>+994 50 123 45 67</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Bakı, Azərbaycan</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 TezTap. Bütün hüquqlar qorunur.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Məxfilik</a>
+                    <a href="#">Şərtlər</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // AOS init
+        AOS.init({ once: true, duration: 700 });
+
+        // Stats yüklə
+        const allJobs = DB.getActiveJobs();
+        const allUsers = DB.getUsers();
+        
+        animateNumber('heroStatJobs', allJobs.length);
+        animateNumber('heroStatUsers', allUsers.length);
+        animateNumber('statJobs', allJobs.length);
+        animateNumber('statWorkers', allUsers.filter(u => u.role === 'worker').length);
+        animateNumber('statEmployers', allUsers.filter(u => u.role === 'employer').length);
+
+        // Kateqoriya sayları
+        const catMap = {
+            'catAsbaz': 'Aşbaz',
+            'catBarmen': 'Barmen',
+            'catBarmenKom': 'Barmen köməkçisi',
+            'catOfisiant': 'Ofisiant',
+            'catAsbazKom': 'Aşbaz köməkçisi',
+            'catBarista': 'Qəhvə ustası (Barista)',
+            'catBulasiqci': 'Qabyuyan',
+            'catHost': 'Host/Hostess',
+            'catKonditer': 'Konditer',
+            'catMetbex': 'Mətbəx rəhbəri'
+        };
+        
+        Object.keys(catMap).forEach(id => {
+            const count = allJobs.filter(j => j.category === catMap[id]).length;
+            document.getElementById(id).textContent = `${count} elan`;
+        });
+
+        // Son elanlar
+        const latest = allJobs.slice(0, 6);
+        let jobsHtml = '';
+        
+        const categoryIcons = {
+            'Aşbaz': 'fa-utensils',
+            'Barmen': 'fa-martini-glass',
+            'Barmen köməkçisi': 'fa-glass-water',
+            'Ofisiant': 'fa-plate-wheat',
+            'Aşbaz köməkçisi': 'fa-kitchen-set',
+            'Qəhvə ustası (Barista)': 'fa-mug-hot',
+            'Bulaşıqçı': 'fa-soap',
+            'Host/Hostess': 'fa-bell-concierge',
+            'Konditer': 'fa-cake-candles',
+            'Mətbəx rəhbəri': 'fa-user-tie'
+        };
+
+        latest.forEach((job, i) => {
+            jobsHtml += `
+                <div class="job-card" data-aos="fade-up" data-aos-delay="${i * 80}" onclick="location.href='jobs.html'">
+                    <div class="job-card-top">
+                        <div class="job-cat-icon">
+                            <i class="fa-solid ${categoryIcons[job.category] || 'fa-briefcase'}"></i>
+                        </div>
+                        <span class="job-time">
+                            <i class="fa-regular fa-clock"></i> ${timeAgo(job.createdAt)}
+                        </span>
+                    </div>
+                    <span class="job-cat-badge">${job.category}</span>
+                    <h3 class="job-title">${job.title}</h3>
+                    <div class="job-company">
+                        <i class="fa-solid fa-building"></i> ${job.companyName || job.employerName}
+                    </div>
+                    <div class="job-meta">
+                        <div class="job-meta-item">
+                            <i class="fa-solid fa-location-dot"></i> ${job.city}
+                        </div>
+                        <div class="job-meta-item">
+                            <i class="fa-regular fa-calendar"></i> ${formatDate(job.startDate)}
+                        </div>
+                    </div>
+                    <div class="job-card-bottom">
+                        <div class="job-salary">
+                            <span class="js-num">${job.salaryAmount} AZN</span>
+                            <span class="js-type">/ ${job.salaryType}</span>
+                        </div>
+                        <button class="btn-icon">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        });
+        
+        document.getElementById('latestJobs').innerHTML = jobsHtml || `
+            <div class="empty-state" style="grid-column:1/-1;">
+                <i class="fa-solid fa-briefcase"></i>
+                <h3>Hələ elan yoxdur</h3>
+            </div>
+        `;
+
+        function goToCategory(cat) {
+            location.href = `jobs.html?category=${encodeURIComponent(cat)}`;
+        }
+
+        function animateNumber(id, target) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            let current = 0;
+            const step = Math.max(1, Math.floor(target / 30));
+            const timer = setInterval(() => {
+                current += step;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                el.textContent = current;
+            }, 30);
+        }
+    </script>
+</body>
+</html>

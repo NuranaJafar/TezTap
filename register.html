@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qeydiyyat - TezTap</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/register.css">
+</head>
+<body>
+
+    <div class="auth-wrapper">
+        <!-- ===== SOL TƏRƏF - Visual ===== -->
+        <div class="auth-visual">
+            <div class="visual-overlay"></div>
+
+            <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1200&h=1600&fit=crop"
+                 alt="Restaurant" class="visual-bg">
+
+            <!-- Animated Shapes -->
+            <div class="visual-shapes">
+                <div class="v-shape v-shape-1"></div>
+                <div class="v-shape v-shape-2"></div>
+                <div class="v-shape v-shape-3"></div>
+            </div>
+
+            <!-- Content -->
+            <div class="visual-content">
+                <a href="index.html" class="visual-brand">
+                    <div class="vb-icon">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <span>Tez<span>Tap</span></span>
+                </a>
+
+                <div class="visual-text">
+                    <h1>TezTap-a qoşulun!</h1>
+                    <p>Pulsuz qeydiyyatdan keçin və minlərlə müvəqqəti iş imkanına çıxış əldə edin.</p>
+                </div>
+
+                <!-- Benefits List -->
+                <div class="benefits-list">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <div class="benefit-text">
+                            <h4>100% Pulsuz</h4>
+                            <p>Heç bir gizli ödəniş yoxdur</p>
+                        </div>
+                    </div>
+
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <div class="benefit-text">
+                            <h4>Sürətli müraciət</h4>
+                            <p>Bir kliklə işlərə müraciət edin</p>
+                        </div>
+                    </div>
+
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <div class="benefit-text">
+                            <h4>Etibarlı işəgötürənlər</h4>
+                            <p>Yoxlanılmış şirkətlər və restoranlar</p>
+                        </div>
+                    </div>
+
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <div class="benefit-text">
+                            <h4>24/7 Dəstək</h4>
+                            <p>İstənilən vaxt yardım üçün hazırıq</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom -->
+            <div class="visual-bottom">
+                <div class="trust-badges">
+                    <div class="trust-item">
+                        <i class="fa-solid fa-users"></i>
+                        <span><b id="vsUsers">0</b> istifadəçi</span>
+                    </div>
+                    <div class="trust-item">
+                        <i class="fa-solid fa-briefcase"></i>
+                        <span><b id="vsJobs">0</b> aktiv elan</span>
+                    </div>
+                    <div class="trust-item">
+                        <i class="fa-solid fa-star"></i>
+                        <span>4.9 reytinq</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SAĞ TƏRƏF - Form ===== -->
+        <div class="auth-form-side">
+            <div class="auth-form-container">
+
+                <!-- Mobile Logo -->
+                <a href="index.html" class="mobile-brand">
+                    <div class="vb-icon">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <span>Tez<span>Tap</span></span>
+                </a>
+
+                <!-- Top Bar -->
+                <div class="top-bar">
+                    <a href="index.html" class="back-link">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Ana Səhifə</span>
+                    </a>
+                    <div class="login-prompt">
+                        <span>Hesabınız var?</span>
+                        <a href="login.html">Daxil olun</a>
+                    </div>
+                </div>
+
+                <!-- Header -->
+                <div class="form-header">
+                    <div class="form-icon-wrap">
+                        <i class="fa-solid fa-user-plus"></i>
+                    </div>
+                    <h2>Hesab yaradın</h2>
+                    <p>Bir neçə dəqiqəyə qeydiyyatdan keçin</p>
+                </div>
+
+                <!-- Progress Steps -->
+                <div class="progress-steps">
+                    <div class="step-line">
+                        <div class="step-line-fill" id="stepLineFill"></div>
+                    </div>
+                    <div class="progress-step active" data-step="1">
+                        <div class="step-circle">
+                            <i class="fa-solid fa-user"></i>
+                            <span>1</span>
+                        </div>
+                        <div class="step-label">Rol</div>
+                    </div>
+                    <div class="progress-step" data-step="2">
+                        <div class="step-circle">
+                            <i class="fa-solid fa-id-card"></i>
+                            <span>2</span>
+                        </div>
+                        <div class="step-label">Məlumatlar</div>
+                    </div>
+                    <div class="progress-step" data-step="3">
+                        <div class="step-circle">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>3</span>
+                        </div>
+                        <div class="step-label">Tamamla</div>
+                    </div>
+                </div>
+
+                <!-- Alert -->
+                <div class="alert alert-error" id="formError">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span id="errorText"></span>
+                </div>
+
+                <div class="alert alert-success" id="formSuccess">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span id="successText"></span>
+                </div>
+
+                <!-- Form -->
+                <form id="registerForm" onsubmit="handleRegister(event)">
+
+                    <!-- ===== STEP 1: Role Selection ===== -->
+                    <div class="form-step active" data-step="1">
+                        <h3 class="step-title">Hansı növ hesab açırsınız?</h3>
+                        <p class="step-subtitle">Sizə uyğun olanı seçin</p>
+
+                        <div class="role-cards">
+                            <label class="role-card">
+                                <input type="radio" name="role" value="worker" checked>
+                                <div class="role-card-inner">
+                                    <div class="role-image">
+                                        <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=400&h=300&fit=crop" alt="İşçi">
+                                        <div class="role-image-overlay"></div>
+                                    </div>
+                                    <div class="role-icon">
+                                        <i class="fa-solid fa-user-tie"></i>
+                                    </div>
+                                    <div class="role-content">
+                                        <h4>İşçi</h4>
+                                        <p>İş axtarıram və müraciət etmək istəyirəm</p>
+                                        <ul class="role-features">
+                                            <li><i class="fa-solid fa-check"></i> Elanları araşdır</li>
+                                            <li><i class="fa-solid fa-check"></i> Bir kliklə müraciət</li>
+                                            <li><i class="fa-solid fa-check"></i> Profili idarə et</li>
+                                        </ul>
+                                    </div>
+                                    <div class="role-check">
+                                        <i class="fa-solid fa-check"></i>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="role-card">
+                                <input type="radio" name="role" value="employer">
+                                <div class="role-card-inner">
+                                    <div class="role-image">
+                                        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=400&h=300&fit=crop" alt="İşəgötürən">
+                                        <div class="role-image-overlay"></div>
+                                    </div>
+                                    <div class="role-icon">
+                                        <i class="fa-solid fa-building"></i>
+                                    </div>
+                                    <div class="role-content">
+                                        <h4>İşəgötürən</h4>
+                                        <p>İşçi axtarıram və elan yerləşdirmək istəyirəm</p>
+                                        <ul class="role-features">
+                                            <li><i class="fa-solid fa-check"></i> Elan yerləşdir</li>
+                                            <li><i class="fa-solid fa-check"></i> Müraciətlər al</li>
+                                            <li><i class="fa-solid fa-check"></i> İşçilər seç</li>
+                                        </ul>
+                                    </div>
+                                    <div class="role-check">
+                                        <i class="fa-solid fa-check"></i>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="step-actions">
+                            <button type="button" class="btn-next" onclick="goToStep(2)">
+                                Davam et
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ===== STEP 2: Personal Info ===== -->
+                    <div class="form-step" data-step="2">
+                        <h3 class="step-title">Şəxsi məlumatlar</h3>
+                        <p class="step-subtitle">Hesab məlumatlarınızı daxil edin</p>
+
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label for="fullName">
+                                    <i class="fa-solid fa-user"></i>
+                                    Ad və Soyad
+                                </label>
+                                <div class="input-wrapper">
+                                    <input type="text" id="fullName" placeholder="Adınız Soyadınız">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="phone">
+                                    <i class="fa-solid fa-phone"></i>
+                                    Telefon
+                                </label>
+                                <div class="input-wrapper">
+                                    <input type="tel" id="phone" placeholder="+994 50 123 45 67">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="email">
+                                <i class="fa-solid fa-envelope"></i>
+                                E-mail
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="email" id="email" placeholder="sizin@email.com">
+                                <div class="input-icon">
+                                    <i class="fa-solid fa-at"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label for="password">
+                                    <i class="fa-solid fa-lock"></i>
+                                    Şifrə
+                                </label>
+                                <div class="input-wrapper">
+                                    <input type="password" id="password" placeholder="Min. 6 simvol" minlength="6">
+                                    <button type="button" class="toggle-password" onclick="togglePass('password', 'eye1')">
+                                        <i class="fa-solid fa-eye" id="eye1"></i>
+                                    </button>
+                                </div>
+                                <div class="password-strength" id="passStrength" style="display:none;">
+                                    <div class="strength-bars">
+                                        <div class="strength-bar"></div>
+                                        <div class="strength-bar"></div>
+                                        <div class="strength-bar"></div>
+                                        <div class="strength-bar"></div>
+                                    </div>
+                                    <span class="strength-text" id="strengthText">Zəif</span>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="confirmPassword">
+                                    <i class="fa-solid fa-lock"></i>
+                                    Şifrə təkrarı
+                                </label>
+                                <div class="input-wrapper">
+                                    <input type="password" id="confirmPassword" placeholder="Şifrəni təkrarlayın">
+                                    <button type="button" class="toggle-password" onclick="togglePass('confirmPassword', 'eye2')">
+                                        <i class="fa-solid fa-eye" id="eye2"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="city">
+                                <i class="fa-solid fa-location-dot"></i>
+                                Şəhər
+                            </label>
+                            <div class="input-wrapper">
+                                <select id="city">
+                                    <option value="Bakı">Bakı</option>
+                                    <option value="Gəncə">Gəncə</option>
+                                    <option value="Sumqayıt">Sumqayıt</option>
+                                    <option value="Mingəçevir">Mingəçevir</option>
+                                    <option value="Lənkəran">Lənkəran</option>
+                                    <option value="Şəki">Şəki</option>
+                                    <option value="Quba">Quba</option>
+                                    <option value="Digər">Digər</option>
+                                </select>
+                                <div class="input-icon">
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="step-actions">
+                            <button type="button" class="btn-back" onclick="goToStep(1)">
+                                <i class="fa-solid fa-arrow-left"></i>
+                                Geri
+                            </button>
+                            <button type="button" class="btn-next" onclick="validateStep2()">
+                                Davam et
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ===== STEP 3: Role-specific ===== -->
+                    <div class="form-step" data-step="3">
+
+                        <!-- WORKER FIELDS -->
+                        <div id="workerFields">
+                            <h3 class="step-title">Bacarıqlar və təcrübə</h3>
+                            <p class="step-subtitle">Profil daha cəlbedici görünsün</p>
+
+                            <div class="input-group">
+                                <label>
+                                    <i class="fa-solid fa-star"></i>
+                                    Bacarıqlarınız (1+ seçin)
+                                </label>
+                                <div class="skills-grid">
+                                    <label class="skill-item">
+                                        <input type="checkbox" name="skills" value="Aşbaz">
+                                        <div class="skill-content">
+                                            <i class="fa-solid fa-utensils"></i>
+                                            <span>Aşbaz</span>
+                                        </div>
+                                    </label>
+                                    <label class="skill-item">
+                                        <input type="checkbox" name="skills" value="Barmen">
+                                        <div class="skill-content">
+                                            <i class="fa-solid fa-martini-glass"></i>
+                                            <span>Barmen</span>
+                                        </div>
+                                    </label>
+                                    <label class="skill-item">
+                                        <input type="checkbox" name="skills" value="Barmen köməkçisi">
+                                        <div class="skill-content">
+                                            <i class="fa-solid fa-glass-water"></i>
+                                            <span>Barmen köm.</span>
+                                        </div>
+                                    </label>
+                                    <label class="skill-item">
+                                        <input type="checkbox" name="skills" value="Ofisiant">
+                                        <div class="skill-content">
+                                            <i class="fa-solid fa-plate-wheat"></i>
+                                            <span>Ofisiant</span>
+                                        </div>
+                                    </label>
+                                    <label class="skill-item">
+                                        <input type="checkbox" name="skills" value="Aşbaz köməkçisi">
+                                        <div class="skill-content">
+                                            <i class="fa-solid fa-kitchen-set"></i>
+                                            <span>Aşbaz köm.</span>
+                                        </div>
+                                    </label>
+                                    <label class="skill-item">
+                                        <input type="checkbox" name="skills" value="Qəhvə ustası (Barista)">
+                                        <div class="skill-content">
+                                            <i class="fa-solid fa-mug-hot"></i>
+                                            <span>Barista</span>
+                                        </div>
+                                    </label>
+                                    <label class="skill-item">
+                                        <input type="checkbox" name="skills" value="Bulaşıqçı">
+                                        <div class="skill-content">
+                                            <i class="fa-solid fa-soap"></i>
+                                            <span>Bulaşıqçı</span>
+                                        </div>
+                                    </label>
+                                    <label class="skill-item">
+                                        <input type="checkbox" name="skills" value="Host/Hostess">
+                                        <div class="skill-content">
+                                            <i class="fa-solid fa-bell-concierge"></i>
+                                            <span>Host/Hostess</span>
+                                        </div>
+                                    </label>
+                                    <label class="skill-item">
+                                        <input type="checkbox" name="skills" value="Konditer">
+                                        <div class="skill-content">
+                                            <i class="fa-solid fa-cake-candles"></i>
+                                            <span>Konditer</span>
+                                        </div>
+                                    </label>
+                                    <label class="skill-item">
+                                        <input type="checkbox" name="skills" value="Mətbəx rəhbəri">
+                                        <div class="skill-content">
+                                            <i class="fa-solid fa-user-tie"></i>
+                                            <span>Mətbəx rəh.</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="experience">
+                                    <i class="fa-solid fa-briefcase"></i>
+                                    Təcrübə səviyyəsi
+                                </label>
+                                <div class="input-wrapper">
+                                    <select id="experience">
+                                        <option value="Yoxdur">Təcrübəm yoxdur</option>
+                                        <option value="0-1 il">0-1 il</option>
+                                        <option value="1-3 il">1-3 il</option>
+                                        <option value="3-5 il">3-5 il</option>
+                                        <option value="5+ il">5+ il</option>
+                                    </select>
+                                    <div class="input-icon">
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="about">
+                                    <i class="fa-solid fa-circle-info"></i>
+                                    Haqqınızda
+                                </label>
+                                <div class="input-wrapper">
+                                    <textarea id="about" rows="3" placeholder="Özünüz haqqında qısa məlumat..."></textarea>
+                                </div>
+                                <span class="input-hint">İşəgötürənlər bu məlumatı görəcək</span>
+                            </div>
+                        </div>
+
+                        <!-- EMPLOYER FIELDS -->
+                        <div id="employerFields" style="display:none;">
+                            <h3 class="step-title">Şirkət məlumatları</h3>
+                            <p class="step-subtitle">İşçilər sizinlə tanış olsun</p>
+
+                            <div class="input-group">
+                                <label for="companyName">
+                                    <i class="fa-solid fa-building"></i>
+                                    Şirkət / Restoran adı
+                                </label>
+                                <div class="input-wrapper">
+                                    <input type="text" id="companyName" placeholder="Məs: Şəhriyar Restaurant">
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="companyAddress">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    Şirkət ünvanı
+                                </label>
+                                <div class="input-wrapper">
+                                    <input type="text" id="companyAddress" placeholder="Məs: Nizami küç. 123">
+                                </div>
+                            </div>
+
+                            <!-- Info Card -->
+                            <div class="info-card">
+                                <div class="info-card-icon">
+                                    <i class="fa-solid fa-lightbulb"></i>
+                                </div>
+                                <div class="info-card-content">
+                                    <h4>Bilirsinizmi?</h4>
+                                    <p>Qeydiyyatdan keçdikdən sonra dərhal elan yerləşdirə və müraciətlər ala bilərsiniz!</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Terms -->
+                        <div class="terms-box">
+                            <label class="checkbox-wrap">
+                                <input type="checkbox" id="terms" required>
+                                <span class="checkmark"></span>
+                                <span>
+                                    <a href="#" class="terms-link">İstifadə şərtləri</a> və
+                                    <a href="#" class="terms-link">Məxfilik siyasəti</a> ilə razıyam
+                                </span>
+                            </label>
+                        </div>
+
+                        <div class="step-actions">
+                            <button type="button" class="btn-back" onclick="goToStep(2)">
+                                <i class="fa-solid fa-arrow-left"></i>
+                                Geri
+                            </button>
+                            <button type="submit" class="btn-submit" id="submitBtn">
+                                <span class="btn-text">
+                                    <i class="fa-solid fa-check"></i>
+                                    Hesabı yarat
+                                </span>
+                                <span class="btn-loading" style="display:none;">
+                                    <i class="fa-solid fa-spinner fa-spin"></i>
+                                    Gözləyin...
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Footer -->
+                <div class="auth-footer">
+                    <p>© 2026 TezTap. Bütün hüquqlar qorunur.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Redirect if logged in
+        if (isLoggedIn()) location.href = 'dashboard.html';
+
+        // Stats
+        document.getElementById('vsJobs').textContent = DB.getActiveJobs().length;
+        document.getElementById('vsUsers').textContent = DB.getUsers().length;
+
+        let currentStep = 1;
+
+        // Step Navigation
+        function goToStep(step) {
+            // Hide all steps
+            document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.progress-step').forEach(s => {
+                s.classList.remove('active', 'completed');
+            });
+
+            // Show new step
+            document.querySelector(`.form-step[data-step="${step}"]`).classList.add('active');
+
+            // Update progress
+            for (let i = 1; i <= 3; i++) {
+                const stepEl = document.querySelector(`.progress-step[data-step="${i}"]`);
+                if (i < step) stepEl.classList.add('completed');
+                if (i === step) stepEl.classList.add('active');
+            }
+
+            // Progress bar fill
+            const fill = document.getElementById('stepLineFill');
+            fill.style.width = `${((step - 1) / 2) * 100}%`;
+
+            currentStep = step;
+
+            // Hide alerts
+            document.getElementById('formError').style.display = 'none';
+            document.getElementById('formSuccess').style.display = 'none';
+
+            // Smooth scroll
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Role change handler
+        document.querySelectorAll('input[name="role"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                if (this.value === 'worker') {
+                    document.getElementById('workerFields').style.display = 'block';
+                    document.getElementById('employerFields').style.display = 'none';
+                } else {
+                    document.getElementById('workerFields').style.display = 'none';
+                    document.getElementById('employerFields').style.display = 'block';
+                }
+            });
+        });
+
+        // Validate Step 2
+        function validateStep2() {
+            const fullName = document.getElementById('fullName').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (!fullName || !phone || !email || !password || !confirmPassword) {
+                showError('Bütün sahələri doldurun');
+                return;
+            }
+
+            if (password.length < 6) {
+                showError('Şifrə minimum 6 simvol olmalıdır');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showError('Şifrələr uyğun gəlmir');
+                return;
+            }
+
+            // Email format
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showError('Düzgün e-mail daxil edin');
+                return;
+            }
+
+            goToStep(3);
+        }
+
+        // Toggle password visibility
+        function togglePass(inputId, eyeId) {
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById(eyeId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'fa-solid fa-eye-slash';
+            } else {
+                input.type = 'password';
+                icon.className = 'fa-solid fa-eye';
+            }
+        }
+
+        // Password Strength
+        document.getElementById('password').addEventListener('input', function() {
+            const password = this.value;
+            const strengthDiv = document.getElementById('passStrength');
+            const bars = strengthDiv.querySelectorAll('.strength-bar');
+            const text = document.getElementById('strengthText');
+
+            if (!password) {
+                strengthDiv.style.display = 'none';
+                return;
+            }
+
+            strengthDiv.style.display = 'flex';
+
+            let strength = 0;
+            if (password.length >= 6) strength++;
+            if (password.length >= 10) strength++;
+            if (/[A-Z]/.test(password) && /[a-z]/.test(password)) strength++;
+            if (/[0-9]/.test(password) && /[^A-Za-z0-9]/.test(password)) strength++;
+
+            bars.forEach((bar, i) => {
+                bar.className = 'strength-bar';
+                if (i < strength) {
+                    if (strength === 1) bar.classList.add('weak');
+                    else if (strength === 2) bar.classList.add('fair');
+                    else if (strength === 3) bar.classList.add('good');
+                    else bar.classList.add('strong');
+                }
+            });
+
+            const labels = ['', 'Zəif', 'Orta', 'Yaxşı', 'Güclü'];
+            const colors = ['', '#ef4444', '#f59e0b', '#0ea5e9', '#10b981'];
+            text.textContent = labels[strength];
+            text.style.color = colors[strength];
+        });
+
+        // Show error
+        function showError(message) {
+            const err = document.getElementById('formError');
+            const errText = document.getElementById('errorText');
+            errText.textContent = message;
+            err.style.display = 'flex';
+
+            // Shake
+            const form = document.getElementById('registerForm');
+            form.classList.add('shake');
+            setTimeout(() => form.classList.remove('shake'), 500);
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Show success
+        function showSuccess(message) {
+            const suc = document.getElementById('formSuccess');
+            const sucText = document.getElementById('successText');
+            sucText.textContent = message;
+            suc.style.display = 'flex';
+        }
+
+        // Submit Register
+        function handleRegister(e) {
+            e.preventDefault();
+
+            const role = document.querySelector('input[name="role"]:checked').value;
+            const terms = document.getElementById('terms').checked;
+
+            if (!terms) {
+                showError('İstifadə şərtləri ilə razılaşmalısınız');
+                return;
+            }
+
+            const userData = {
+                fullName: document.getElementById('fullName').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                phone: document.getElementById('phone').value.trim(),
+                password: document.getElementById('password').value,
+                role: role,
+                city: document.getElementById('city').value
+            };
+
+            if (role === 'worker') {
+                const checkedSkills = Array.from(document.querySelectorAll('input[name="skills"]:checked'));
+
+                if (checkedSkills.length === 0) {
+                    showError('Ən azı 1 bacarıq seçin');
+                    return;
+                }
+
+                userData.skills = checkedSkills.map(cb => cb.value);
+                userData.experience = document.getElementById('experience').value;
+                userData.about = document.getElementById('about').value.trim();
+            } else {
+                const companyName = document.getElementById('companyName').value.trim();
+                if (!companyName) {
+                    showError('Şirkət adını daxil edin');
+                    return;
+                }
+                userData.companyName = companyName;
+                userData.companyAddress = document.getElementById('companyAddress').value.trim();
+            }
+
+            const btn = document.getElementById('submitBtn');
+            const btnText = btn.querySelector('.btn-text');
+            const btnLoading = btn.querySelector('.btn-loading');
+
+            btn.disabled = true;
+            btnText.style.display = 'none';
+            btnLoading.style.display = 'inline-flex';
+
+            setTimeout(() => {
+                const result = DB.createUser(userData);
+
+                if (result.success) {
+                    DB.setCurrentUser(result.data);
+                    btn.classList.add('btn-success-state');
+                    btnLoading.innerHTML = '<i class="fa-solid fa-check"></i> Tamamlandı!';
+                    showSuccess('Hesab uğurla yaradıldı! Yönləndirilirsiniz...');
+
+                    setTimeout(() => {
+                        location.href = 'dashboard.html';
+                    }, 1200);
+                } else {
+                    showError(result.message);
+                    btn.disabled = false;
+                    btnText.style.display = 'inline-flex';
+                    btnLoading.style.display = 'none';
+                }
+            }, 600);
+        }
+
+        
+        document.querySelectorAll('.input-wrapper input, .input-wrapper select, .input-wrapper textarea').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.closest('.input-group').classList.add('focused');
+            });
+            input.addEventListener('blur', function() {
+                this.closest('.input-group').classList.remove('focused');
+            });
+        });
+
+      
+        document.querySelectorAll('input[name="skills"]').forEach(cb => {
+            cb.addEventListener('change', function() {
+                const count = document.querySelectorAll('input[name="skills"]:checked').length;
+                
+            });
+        });
+    </script>
+</body>
+</html>

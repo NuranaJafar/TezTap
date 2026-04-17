@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İş Elanları - TezTap</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/jobs.css">
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <span>Tez<span>Tap</span></span>
+            </a>
+
+            <div class="nav-links" id="navLinks">
+                <a href="index.html" class="nav-link">
+                    <i class="fa-solid fa-house"></i>
+                    Ana Səhifə
+                </a>
+                <a href="jobs.html" class="nav-link active">
+                    <i class="fa-solid fa-briefcase"></i>
+                    Elanlar
+                </a>
+                <a href="dashboard.html" class="nav-link" id="dashLink" style="display:none;">
+                    <i class="fa-solid fa-grid-2"></i>
+                    Panel
+                </a>
+            </div>
+
+            <div class="nav-right">
+                <div class="nav-actions" id="navActionsGuest">
+                    <a href="login.html" class="nav-btn nav-btn-ghost">Daxil ol</a>
+                    <a href="register.html" class="nav-btn nav-btn-primary">
+                        <i class="fa-solid fa-user-plus"></i>
+                        Qeydiyyat
+                    </a>
+                </div>
+                <div class="nav-actions" id="navActionsUser" style="display:none;">
+                    <a href="dashboard.html" class="nav-btn nav-btn-primary">
+                        <i class="fa-solid fa-grid-2"></i>
+                        Panel
+                    </a>
+                    <button class="nav-avatar" id="navAvatar" onclick="toggleUserMenu()">
+                        <span id="avatarLetter">U</span>
+                    </button>
+                </div>
+
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="dropdown-header">
+                        <div class="dropdown-avatar" id="dropdownAvatar">U</div>
+                        <div class="dropdown-info">
+                            <h4 id="dropdownName">İstifadəçi</h4>
+                            <span id="dropdownRole">Rol</span>
+                        </div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="dashboard.html" class="dropdown-item">
+                        <i class="fa-solid fa-grid-2"></i>
+                        Panel
+                    </a>
+                    <a href="profile.html" class="dropdown-item">
+                        <i class="fa-solid fa-user"></i>
+                        Profil
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <button class="dropdown-item dropdown-logout" onclick="handleLogout()">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        Çıxış
+                    </button>
+                </div>
+
+                <button class="nav-toggle" id="navToggle" onclick="toggleNav()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO SEARCH SECTION ===== -->
+    <section class="jobs-hero">
+        <div class="hero-bg-shapes">
+            <div class="hero-shape hero-shape-1"></div>
+            <div class="hero-shape hero-shape-2"></div>
+            <div class="hero-shape hero-shape-3"></div>
+        </div>
+
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fa-solid fa-fire"></i>
+                    <span><b id="heroJobCount">10</b> aktiv elan</span>
+                </div>
+                <h1>İdeal işini <span class="gradient-text">tap</span></h1>
+                <p>Minlərlə müvəqqəti iş elanı arasından sizə uyğun olanı seçin</p>
+            </div>
+
+            <div class="hero-search">
+                <div class="search-box">
+                    <div class="search-field search-main">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="searchInput" placeholder="Vəzifə, bacarıq və ya şirkət axtar...">
+                    </div>
+                    <div class="search-divider"></div>
+                    <div class="search-field search-location">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <select id="searchCity">
+                            <option value="">Bütün şəhərlər</option>
+                            <option value="Bakı">Bakı</option>
+                            <option value="Gəncə">Gəncə</option>
+                            <option value="Sumqayıt">Sumqayıt</option>
+                            <option value="Mingəçevir">Mingəçevir</option>
+                            <option value="Lənkəran">Lənkəran</option>
+                            <option value="Şəki">Şəki</option>
+                            <option value="Quba">Quba</option>
+                        </select>
+                    </div>
+                    <button class="search-btn" onclick="filterJobs()">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Axtar</span>
+                    </button>
+                </div>
+
+                <div class="quick-tags">
+                    <span class="tag-label">Populyar:</span>
+                    <button class="quick-tag" onclick="quickSearch('Ofisiant')">Ofisiant</button>
+                    <button class="quick-tag" onclick="quickSearch('Aşbaz')">Aşbaz</button>
+                    <button class="quick-tag" onclick="quickSearch('Barmen')">Barmen</button>
+                    <button class="quick-tag" onclick="quickSearch('Barista')">Barista</button>
+                    <button class="quick-tag" onclick="quickSearch('Host')">Host</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="jobs-main">
+        <div class="container">
+            <div class="jobs-layout">
+
+                <!-- ===== SIDEBAR FILTERS ===== -->
+                <aside class="filters-sidebar" id="filtersSidebar">
+                    <div class="filters-header">
+                        <h3>
+                            <i class="fa-solid fa-sliders"></i>
+                            Filtrlər
+                        </h3>
+                        <button class="clear-filters" onclick="clearAllFilters()">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            Sıfırla
+                        </button>
+                    </div>
+
+                    <div class="filter-section">
+                        <h4 class="filter-title" onclick="toggleFilter(this)">
+                            <span>
+                                <i class="fa-solid fa-layer-group"></i>
+                                Kateqoriya
+                            </span>
+                            <i class="fa-solid fa-chevron-down filter-arrow"></i>
+                        </h4>
+                        <div class="filter-body">
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="category" value="Ofisiant" onchange="filterJobs()">
+                                <span class="filter-check"></span>
+                                <span class="filter-label">Ofisiant</span>
+                                <span class="filter-count" id="countOfisiant">0</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="category" value="Aşbaz" onchange="filterJobs()">
+                                <span class="filter-check"></span>
+                                <span class="filter-label">Aşbaz</span>
+                                <span class="filter-count" id="countAsbaz">0</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="category" value="Barmen" onchange="filterJobs()">
+                                <span class="filter-check"></span>
+                                <span class="filter-label">Barmen</span>
+                                <span class="filter-count" id="countBarmen">0</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="category" value="Barista" onchange="filterJobs()">
+                                <span class="filter-check"></span>
+                                <span class="filter-label">Barista</span>
+                                <span class="filter-count" id="countBarista">0</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="category" value="Aşbaz köməkçisi" onchange="filterJobs()">
+                                <span class="filter-check"></span>
+                                <span class="filter-label">Aşbaz köməkçisi</span>
+                                <span class="filter-count" id="countAsbazKom">0</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="category" value="Host/Hostess" onchange="filterJobs()">
+                                <span class="filter-check"></span>
+                                <span class="filter-label">Host/Hostess</span>
+                                <span class="filter-count" id="countHost">0</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="category" value="Bulaşıqçı" onchange="filterJobs()">
+                                <span class="filter-check"></span>
+                                <span class="filter-label">Qabyuyan</span>
+                                <span class="filter-count" id="countBulasiqci">0</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="filter-section">
+                        <h4 class="filter-title" onclick="toggleFilter(this)">
+                            <span>
+                                <i class="fa-solid fa-money-bill-wave"></i>
+                                Maaş (AZN/gün)
+                            </span>
+                            <i class="fa-solid fa-chevron-down filter-arrow"></i>
+                        </h4>
+                        <div class="filter-body">
+                            <div class="salary-range">
+                                <div class="range-inputs">
+                                    <div class="range-input-wrap">
+                                        <label>Min</label>
+                                        <input type="number" id="salaryMin" placeholder="0" min="0" onchange="filterJobs()">
+                                    </div>
+                                    <span class="range-dash">—</span>
+                                    <div class="range-input-wrap">
+                                        <label>Max</label>
+                                        <input type="number" id="salaryMax" placeholder="200" min="0" onchange="filterJobs()">
+                                    </div>
+                                </div>
+                                <div class="salary-presets">
+                                    <button class="salary-preset" onclick="setSalaryRange(20,40)">20-40</button>
+                                    <button class="salary-preset" onclick="setSalaryRange(40,70)">40-70</button>
+                                    <button class="salary-preset" onclick="setSalaryRange(70,100)">70-100</button>
+                                    <button class="salary-preset" onclick="setSalaryRange(100,200)">100+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-section">
+                        <h4 class="filter-title" onclick="toggleFilter(this)">
+                            <span>
+                                <i class="fa-solid fa-clock"></i>
+                                Təcrübə tələbi
+                            </span>
+                            <i class="fa-solid fa-chevron-down filter-arrow"></i>
+                        </h4>
+                        <div class="filter-body">
+                            <label class="filter-radio">
+                                <input type="radio" name="experience" value="" checked onchange="filterJobs()">
+                                <span class="filter-radio-mark"></span>
+                                <span class="filter-label">Hamısı</span>
+                            </label>
+                            <label class="filter-radio">
+                                <input type="radio" name="experience" value="Tələb olunmur" onchange="filterJobs()">
+                                <span class="filter-radio-mark"></span>
+                                <span class="filter-label">Tələb olunmur</span>
+                            </label>
+                            <label class="filter-radio">
+                                <input type="radio" name="experience" value="1+ il" onchange="filterJobs()">
+                                <span class="filter-radio-mark"></span>
+                                <span class="filter-label">1+ il</span>
+                            </label>
+                            <label class="filter-radio">
+                                <input type="radio" name="experience" value="3+ il" onchange="filterJobs()">
+                                <span class="filter-radio-mark"></span>
+                                <span class="filter-label">3+ il</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="filter-section">
+                        <h4 class="filter-title" onclick="toggleFilter(this)">
+                            <span>
+                                <i class="fa-solid fa-arrow-down-wide-short"></i>
+                                Sıralama
+                            </span>
+                            <i class="fa-solid fa-chevron-down filter-arrow"></i>
+                        </h4>
+                        <div class="filter-body">
+                            <label class="filter-radio">
+                                <input type="radio" name="sort" value="newest" checked onchange="filterJobs()">
+                                <span class="filter-radio-mark"></span>
+                                <span class="filter-label">Ən yeni</span>
+                            </label>
+                            <label class="filter-radio">
+                                <input type="radio" name="sort" value="salary-high" onchange="filterJobs()">
+                                <span class="filter-radio-mark"></span>
+                                <span class="filter-label">Maaş: Yüksəkdən</span>
+                            </label>
+                            <label class="filter-radio">
+                                <input type="radio" name="sort" value="salary-low" onchange="filterJobs()">
+                                <span class="filter-radio-mark"></span>
+                                <span class="filter-label">Maaş: Aşağıdan</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="filter-mobile-actions">
+                        <button class="filter-apply-btn" onclick="closeMobileFilters()">
+                            <i class="fa-solid fa-check"></i>
+                            Tətbiq et
+                        </button>
+                    </div>
+                </aside>
+
+                <!-- ===== JOBS LIST ===== -->
+                <section class="jobs-content">
+                    <div class="jobs-toolbar">
+                        <div class="toolbar-left">
+                            <h2>
+                                <span id="resultCount">0</span> elan tapıldı
+                            </h2>
+                            <div class="active-filters" id="activeFilters"></div>
+                        </div>
+                        <div class="toolbar-right">
+                            <div class="view-toggle">
+                                <button class="view-btn active" data-view="grid" onclick="setView('grid')">
+                                    <i class="fa-solid fa-grid-2"></i>
+                                </button>
+                                <button class="view-btn" data-view="list" onclick="setView('list')">
+                                    <i class="fa-solid fa-list"></i>
+                                </button>
+                            </div>
+                            <button class="mobile-filter-btn" onclick="openMobileFilters()">
+                                <i class="fa-solid fa-sliders"></i>
+                                Filtrlər
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="jobs-grid" id="jobsGrid"></div>
+
+                    <div class="empty-state" id="emptyState" style="display:none;">
+                        <div class="empty-icon">
+                            <i class="fa-solid fa-search"></i>
+                        </div>
+                        <h3>Elan tapılmadı</h3>
+                        <p>Axtarış kriteriyalarını dəyişdirməyə çalışın</p>
+                        <button class="empty-btn" onclick="clearAllFilters()">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            Filtrləri sıfırla
+                        </button>
+                    </div>
+
+                    <div class="pagination" id="pagination"></div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===== JOB DETAIL MODAL ===== -->
+    <div class="modal-overlay" id="jobModal">
+        <div class="modal" id="jobModalContent">
+            <button class="modal-close" onclick="closeJobModal()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- ===== MOBILE FILTER OVERLAY ===== -->
+    <div class="filter-overlay" id="filterOverlay" onclick="closeMobileFilters()"></div>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo">
+                        <div class="brand-icon">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <span>Tez<span>Tap</span></span>
+                    </a>
+                    <p>Azərbaycanın ən sürətli müvəqqəti iş platforması</p>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">Ana Səhifə</a>
+                    <a href="jobs.html">Elanlar</a>
+                    <a href="login.html">Daxil ol</a>
+                    <a href="register.html">Qeydiyyat</a>
+                </div>
+                <div class="footer-copy">
+                    <p>© 2026 TezTap. Bütün hüquqlar qorunur.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script>
+        // ==========================================
+        // STATE
+        // ==========================================
+        let allJobs = [];
+        let filteredJobs = [];
+        let currentPage = 1;
+        const JOBS_PER_PAGE = 9;
+        let currentView = 'grid';
+
+        // ==========================================
+        // INIT
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            setupNav();
+            loadJobs();
+            setupSearch();
+        });
+
+        // ==========================================
+        // NAV
+        // ==========================================
+        function setupNav() {
+            const user = DB.getCurrentUser();
+            if (user) {
+                document.getElementById('navActionsGuest').style.display = 'none';
+                document.getElementById('navActionsUser').style.display = 'flex';
+                document.getElementById('dashLink').style.display = 'flex';
+
+                const letter = user.fullName ? user.fullName.charAt(0).toUpperCase() : 'U';
+                document.getElementById('avatarLetter').textContent = letter;
+                document.getElementById('dropdownAvatar').textContent = letter;
+                document.getElementById('dropdownName').textContent = user.fullName || 'İstifadəçi';
+                document.getElementById('dropdownRole').textContent =
+                    user.role === 'worker' ? 'İşçi' : 'İşəgötürən';
+            }
+        }
+
+        function toggleUserMenu() {
+            document.getElementById('userDropdown').classList.toggle('show');
+        }
+
+        function handleLogout() {
+            DB.logout();
+            location.reload();
+        }
+
+        function toggleNav() {
+            document.getElementById('navLinks').classList.toggle('show');
+            document.getElementById('navToggle').classList.toggle('active');
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.nav-avatar') && !e.target.closest('.user-dropdown')) {
+                document.getElementById('userDropdown').classList.remove('show');
+            }
+        });
+
+        // ==========================================
+        // LOAD JOBS
+        // ==========================================
+        function loadJobs() {
+            allJobs = DB.getActiveJobs();
+
+            // Əgər heç elan yoxdursa - data-nı sıfırlayıb yenidən seed et
+            if (allJobs.length === 0) {
+                localStorage.removeItem('teztap_jobs');
+                DB.seedData();
+                allJobs = DB.getActiveJobs();
+            }
+
+            document.getElementById('heroJobCount').textContent = allJobs.length;
+            updateCategoryCounts();
+            filterJobs();
+        }
+
+        // ==========================================
+        // CATEGORY COUNTS
+        // ==========================================
+        function updateCategoryCounts() {
+            const counts = {};
+            allJobs.forEach(job => {
+                const cat = job.category || 'Digər';
+                counts[cat] = (counts[cat] || 0) + 1;
+            });
+
+            const mapping = {
+                'Ofisiant': 'countOfisiant',
+                'Aşbaz': 'countAsbaz',
+                'Barmen': 'countBarmen',
+                'Barista': 'countBarista',
+                'Aşbaz köməkçisi': 'countAsbazKom',
+                'Host/Hostess': 'countHost',
+                'Bulaşıqçı': 'countBulasiqci'
+            };
+
+            Object.entries(mapping).forEach(([cat, id]) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = counts[cat] || 0;
+            });
+        }
+
+        // ==========================================
+        // FILTER
+        // ==========================================
+        function filterJobs() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+            const cityFilter = document.getElementById('searchCity').value;
+
+            const categoryChecked = Array.from(
+                document.querySelectorAll('input[name="category"]:checked')
+            ).map(cb => cb.value);
+
+            const salaryMin = parseInt(document.getElementById('salaryMin').value) || 0;
+            const salaryMax = parseInt(document.getElementById('salaryMax').value) || Infinity;
+
+            const expFilter = document.querySelector('input[name="experience"]:checked')?.value || '';
+            const sortBy = document.querySelector('input[name="sort"]:checked')?.value || 'newest';
+
+            filteredJobs = allJobs.filter(job => {
+                if (searchTerm) {
+                    const searchable = `${job.title} ${job.company} ${job.category} ${job.description}`.toLowerCase();
+                    if (!searchable.includes(searchTerm)) return false;
+                }
+                if (cityFilter && job.city !== cityFilter) return false;
+                if (categoryChecked.length > 0 && !categoryChecked.includes(job.category)) return false;
+
+                const jobSalary = parseInt(job.salary) || 0;
+                if (jobSalary < salaryMin) return false;
+                if (salaryMax !== Infinity && jobSalary > salaryMax) return false;
+
+                if (expFilter) {
+                    if (expFilter === 'Tələb olunmur' && job.experience !== 'Tələb olunmur') return false;
+                    if (expFilter === '1+ il' && job.experience === 'Tələb olunmur') return false;
+                    if (expFilter === '3+ il' && !['3-5 il', '5+ il', '3+ il'].includes(job.experience)) return false;
+                }
+                return true;
+            });
+
+            if (sortBy === 'newest') {
+                filteredJobs.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+            } else if (sortBy === 'salary-high') {
+                filteredJobs.sort((a, b) => (parseInt(b.salary) || 0) - (parseInt(a.salary) || 0));
+            } else if (sortBy === 'salary-low') {
+                filteredJobs.sort((a, b) => (parseInt(a.salary) || 0) - (parseInt(b.salary) || 0));
+            }
+
+            currentPage = 1;
+            updateActiveFilters(searchTerm, cityFilter, categoryChecked, expFilter);
+            renderJobs();
+        }
+
+        // ==========================================
+        // ACTIVE FILTERS TAGS
+        // ==========================================
+        function updateActiveFilters(search, city, categories, exp) {
+            const container = document.getElementById('activeFilters');
+            container.innerHTML = '';
+
+            if (search) addActiveTag(container, `"${search}"`, () => {
+                document.getElementById('searchInput').value = '';
+                filterJobs();
+            });
+            if (city) addActiveTag(container, city, () => {
+                document.getElementById('searchCity').value = '';
+                filterJobs();
+            });
+            categories.forEach(cat => {
+                addActiveTag(container, cat, () => {
+                    document.querySelector(`input[name="category"][value="${cat}"]`).checked = false;
+                    filterJobs();
+                });
+            });
+            if (exp) addActiveTag(container, `Təcrübə: ${exp}`, () => {
+                document.querySelector('input[name="experience"][value=""]').checked = true;
+                filterJobs();
+            });
+        }
+
+        function addActiveTag(container, label, onRemove) {
+            const tag = document.createElement('div');
+            tag.className = 'active-tag';
+            tag.innerHTML = `
+                <span>${label}</span>
+                <button onclick="event.stopPropagation()"><i class="fa-solid fa-xmark"></i></button>
+            `;
+            tag.querySelector('button').addEventListener('click', onRemove);
+            container.appendChild(tag);
+        }
+
+        // ==========================================
+        // RENDER JOBS
+        // ==========================================
+        function renderJobs() {
+            const grid = document.getElementById('jobsGrid');
+            const empty = document.getElementById('emptyState');
+            const resultCount = document.getElementById('resultCount');
+
+            resultCount.textContent = filteredJobs.length;
+
+            if (filteredJobs.length === 0) {
+                grid.innerHTML = '';
+                empty.style.display = 'block';
+                document.getElementById('pagination').innerHTML = '';
+                return;
+            }
+
+            empty.style.display = 'none';
+
+            const totalPages = Math.ceil(filteredJobs.length / JOBS_PER_PAGE);
+            const start = (currentPage - 1) * JOBS_PER_PAGE;
+            const end = start + JOBS_PER_PAGE;
+            const pageJobs = filteredJobs.slice(start, end);
+
+            grid.className = `jobs-grid view-${currentView}`;
+            grid.innerHTML = pageJobs.map((job, idx) => createJobCard(job, idx)).join('');
+
+            setTimeout(() => {
+                grid.querySelectorAll('.job-card').forEach((card, i) => {
+                    setTimeout(() => card.classList.add('visible'), i * 60);
+                });
+            }, 50);
+
+            renderPagination(totalPages);
+        }
+
+        // ==========================================
+        // JOB CARD
+        // ==========================================
+        function createJobCard(job) {
+            const user = DB.getCurrentUser();
+            const hasApplied = user ? DB.hasApplied(user.id, job.id) : false;
+            const timeAgo = getTimeAgo(job.createdAt);
+            const isSaved = user ? DB.isSaved(user.id, job.id) : false;
+
+            const categoryIcons = {
+                'Ofisiant': 'fa-plate-wheat',
+                'Aşbaz': 'fa-utensils',
+                'Barmen': 'fa-martini-glass',
+                'Barista': 'fa-mug-hot',
+                'Aşbaz köməkçisi': 'fa-kitchen-set',
+                'Host/Hostess': 'fa-bell-concierge',
+                'Bulaşıqçı': 'fa-soap',
+                'Barmen köməkçisi': 'fa-glass-water',
+                'Konditer': 'fa-cake-candles',
+                'Mətbəx rəhbəri': 'fa-user-tie'
+            };
+            const icon = categoryIcons[job.category] || 'fa-briefcase';
+
+            return `
+                <div class="job-card" data-id="${job.id}">
+                    <div class="job-card-top">
+                        <div class="job-card-header">
+                            <div class="job-company-logo">
+                                <i class="fa-solid ${icon}"></i>
+                            </div>
+                            <div class="job-meta-top">
+                                <span class="job-company">${escapeHtml(job.company || 'Şirkət')}</span>
+                                <span class="job-time">
+                                    <i class="fa-regular fa-clock"></i>
+                                    ${timeAgo}
+                                </span>
+                            </div>
+                            <button class="job-save-btn ${isSaved ? 'saved' : ''}"
+                                    onclick="event.stopPropagation(); toggleSave(${job.id})"
+                                    title="${isSaved ? 'Çıxar' : 'Saxla'}">
+                                <i class="fa-${isSaved ? 'solid' : 'regular'} fa-bookmark"></i>
+                            </button>
+                        </div>
+
+                        <h3 class="job-title">${escapeHtml(job.title)}</h3>
+
+                        <div class="job-tags">
+                            <span class="job-tag job-tag-category">
+                                <i class="fa-solid ${icon}"></i>
+                                ${escapeHtml(job.category)}
+                            </span>
+                            <span class="job-tag job-tag-city">
+                                <i class="fa-solid fa-location-dot"></i>
+                                ${escapeHtml(job.city || 'Bakı')}
+                            </span>
+                            ${job.experience && job.experience !== 'Tələb olunmur' ? `
+                                <span class="job-tag job-tag-exp">
+                                    <i class="fa-solid fa-clock"></i>
+                                    ${escapeHtml(job.experience)}
+                                </span>
+                            ` : ''}
+                        </div>
+
+                        <p class="job-description">${escapeHtml((job.description || '').substring(0, 120))}${(job.description || '').length > 120 ? '...' : ''}</p>
+                    </div>
+
+                    <div class="job-card-bottom">
+                        <div class="job-salary">
+                            <span class="salary-amount">${job.salary || '?'} AZN</span>
+                            <span class="salary-period">/gün</span>
+                        </div>
+                        <div class="job-card-actions">
+                            <button class="btn-detail" onclick="event.stopPropagation(); openJobModal(${job.id})">
+                                <i class="fa-solid fa-eye"></i>
+                                Ətraflı
+                            </button>
+                            ${user && user.role === 'worker' ? `
+                                <button class="btn-apply ${hasApplied ? 'applied' : ''}"
+                                        onclick="event.stopPropagation(); applyToJob(${job.id})"
+                                        ${hasApplied ? 'disabled' : ''}>
+                                    <i class="fa-solid ${hasApplied ? 'fa-check' : 'fa-paper-plane'}"></i>
+                                    ${hasApplied ? 'Göndərilib' : 'Müraciət'}
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // PAGINATION
+        // ==========================================
+        function renderPagination(totalPages) {
+            const container = document.getElementById('pagination');
+            if (totalPages <= 1) { container.innerHTML = ''; return; }
+
+            let html = '';
+            html += `<button class="page-btn page-prev ${currentPage === 1 ? 'disabled' : ''}"
+                             onclick="goToPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>
+                        <i class="fa-solid fa-chevron-left"></i></button>`;
+
+            for (let i = 1; i <= totalPages; i++) {
+                if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+                    html += `<button class="page-btn ${i === currentPage ? 'active' : ''}"
+                                     onclick="goToPage(${i})">${i}</button>`;
+                } else if (i === currentPage - 2 || i === currentPage + 2) {
+                    html += `<span class="page-dots">...</span>`;
+                }
+            }
+
+            html += `<button class="page-btn page-next ${currentPage === totalPages ? 'disabled' : ''}"
+                             onclick="goToPage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>
+                        <i class="fa-solid fa-chevron-right"></i></button>`;
+
+            container.innerHTML = html;
+        }
+
+        function goToPage(page) {
+            const totalPages = Math.ceil(filteredJobs.length / JOBS_PER_PAGE);
+            if (page < 1 || page > totalPages) return;
+            currentPage = page;
+            renderJobs();
+            document.querySelector('.jobs-toolbar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // ==========================================
+        // VIEW
+        // ==========================================
+        function setView(view) {
+            currentView = view;
+            document.querySelectorAll('.view-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.view === view);
+            });
+            renderJobs();
+        }
+
+        // ==========================================
+        // MODAL
+        // ==========================================
+        function openJobModal(jobId) {
+            const job = allJobs.find(j => j.id === jobId);
+            if (!job) return;
+
+            const user = DB.getCurrentUser();
+            const hasApplied = user ? DB.hasApplied(user.id, jobId) : false;
+            const isSaved = user ? DB.isSaved(user.id, jobId) : false;
+            const timeAgo = getTimeAgo(job.createdAt);
+
+            const categoryIcons = {
+                'Ofisiant': 'fa-plate-wheat', 'Aşbaz': 'fa-utensils',
+                'Barmen': 'fa-martini-glass', 'Barista': 'fa-mug-hot',
+                'Aşbaz köməkçisi': 'fa-kitchen-set', 'Host/Hostess': 'fa-bell-concierge',
+                'Bulaşıqçı': 'fa-soap'
+            };
+            const icon = categoryIcons[job.category] || 'fa-briefcase';
+            const employer = DB.getUserById(job.employerId);
+
+            document.getElementById('modalBody').innerHTML = `
+                <div class="modal-hero">
+                    <div class="modal-company-logo">
+                        <i class="fa-solid ${icon}"></i>
+                    </div>
+                    <div class="modal-hero-info">
+                        <h2>${escapeHtml(job.title)}</h2>
+                        <div class="modal-company">${escapeHtml(job.company || 'Şirkət')}</div>
+                    </div>
+                </div>
+
+                <div class="modal-tags">
+                    <span class="modal-tag"><i class="fa-solid ${icon}"></i> ${escapeHtml(job.category)}</span>
+                    <span class="modal-tag"><i class="fa-solid fa-location-dot"></i> ${escapeHtml(job.city || 'Bakı')}</span>
+                    <span class="modal-tag"><i class="fa-regular fa-clock"></i> ${timeAgo}</span>
+                    ${job.experience ? `<span class="modal-tag"><i class="fa-solid fa-briefcase"></i> ${escapeHtml(job.experience)}</span>` : ''}
+                </div>
+
+                <div class="modal-salary-box">
+                    <div class="modal-salary">
+                        <i class="fa-solid fa-money-bill-wave"></i>
+                        <div>
+                            <span class="modal-salary-amount">${job.salary || '?'} AZN</span>
+                            <span class="modal-salary-period">/gün</span>
+                        </div>
+                    </div>
+                    ${job.workingHours ? `
+                        <div class="modal-hours">
+                            <i class="fa-solid fa-clock"></i>
+                            <span>${escapeHtml(job.workingHours)}</span>
+                        </div>
+                    ` : ''}
+                </div>
+
+                <div class="modal-section">
+                    <h3><i class="fa-solid fa-file-lines"></i> İş haqqında</h3>
+                    <p>${escapeHtml(job.description || 'Ətraflı məlumat verilməyib.')}</p>
+                </div>
+
+                ${job.requirements ? `
+                    <div class="modal-section">
+                        <h3><i class="fa-solid fa-list-check"></i> Tələblər</h3>
+                        <p>${escapeHtml(job.requirements)}</p>
+                    </div>
+                ` : ''}
+
+                ${employer ? `
+                    <div class="modal-section modal-employer-section">
+                        <h3><i class="fa-solid fa-building"></i> İşəgötürən</h3>
+                        <div class="modal-employer">
+                            <div class="modal-employer-avatar">
+                                ${(employer.fullName || 'E').charAt(0).toUpperCase()}
+                            </div>
+                            <div class="modal-employer-info">
+                                <h4>${escapeHtml(employer.fullName || '')}</h4>
+                                <span>${escapeHtml(employer.companyName || '')}</span>
+                            </div>
+                        </div>
+                    </div>
+                ` : ''}
+
+                <div class="modal-actions">
+                    <button class="modal-save-btn ${isSaved ? 'saved' : ''}" onclick="toggleSave(${job.id}); openJobModal(${job.id});">
+                        <i class="fa-${isSaved ? 'solid' : 'regular'} fa-bookmark"></i>
+                        ${isSaved ? 'Saxlanılıb' : 'Saxla'}
+                    </button>
+                    ${user && user.role === 'worker' ? `
+                        <button class="modal-apply-btn ${hasApplied ? 'applied' : ''}"
+                                onclick="applyToJob(${job.id}); setTimeout(() => openJobModal(${job.id}), 100);"
+                                ${hasApplied ? 'disabled' : ''}>
+                            <i class="fa-solid ${hasApplied ? 'fa-check' : 'fa-paper-plane'}"></i>
+                            ${hasApplied ? 'Artıq müraciət etmisiniz' : 'İndi müraciət et'}
+                        </button>
+                    ` : !user ? `
+                        <a href="login.html" class="modal-apply-btn">
+                            <i class="fa-solid fa-right-to-bracket"></i>
+                            Müraciət üçün daxil olun
+                        </a>
+                    ` : ''}
+                </div>
+            `;
+
+            document.getElementById('jobModal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeJobModal() {
+            document.getElementById('jobModal').classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('jobModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('jobModal')) closeJobModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeJobModal();
+        });
+
+        // ==========================================
+        // APPLY
+        // ==========================================
+        function applyToJob(jobId) {
+            const user = DB.getCurrentUser();
+            if (!user) { location.href = 'login.html'; return; }
+            if (user.role !== 'worker') { showToast('Yalnız işçilər müraciət edə bilər', 'error'); return; }
+            if (DB.hasApplied(user.id, jobId)) { showToast('Artıq müraciət etmisiniz', 'warning'); return; }
+
+            const result = DB.applyToJob(user.id, jobId);
+            if (result.success) {
+                showToast('Müraciət uğurla göndərildi!', 'success');
+                renderJobs();
+            } else {
+                showToast(result.message || 'Xəta baş verdi', 'error');
+            }
+        }
+
+        // ==========================================
+        // SAVE
+        // ==========================================
+        function toggleSave(jobId) {
+            const user = DB.getCurrentUser();
+            if (!user) { showToast('Saxlamaq üçün daxil olun', 'warning'); return; }
+
+            const result = DB.toggleSaveJob(user.id, jobId);
+            showToast(result.saved ? 'Elan saxlanıldı' : 'Elan çıxarıldı', result.saved ? 'success' : 'info');
+            renderJobs();
+        }
+
+        // ==========================================
+        // SEARCH
+        // ==========================================
+        function setupSearch() {
+            const input = document.getElementById('searchInput');
+            let debounceTimer;
+            input.addEventListener('input', () => {
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(filterJobs, 300);
+            });
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') { e.preventDefault(); filterJobs(); }
+            });
+        }
+
+        function quickSearch(term) {
+            document.getElementById('searchInput').value = term;
+            filterJobs();
+            document.querySelector('.jobs-toolbar').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ==========================================
+        // FILTER HELPERS
+        // ==========================================
+        function setSalaryRange(min, max) {
+            document.getElementById('salaryMin').value = min;
+            document.getElementById('salaryMax').value = max;
+            filterJobs();
+        }
+
+        function clearAllFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('searchCity').value = '';
+            document.getElementById('salaryMin').value = '';
+            document.getElementById('salaryMax').value = '';
+            document.querySelectorAll('input[name="category"]').forEach(cb => cb.checked = false);
+            document.querySelector('input[name="experience"][value=""]').checked = true;
+            document.querySelector('input[name="sort"][value="newest"]').checked = true;
+            filterJobs();
+        }
+
+        function toggleFilter(header) {
+            header.closest('.filter-section').classList.toggle('collapsed');
+        }
+
+        function openMobileFilters() {
+            document.getElementById('filtersSidebar').classList.add('show');
+            document.getElementById('filterOverlay').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileFilters() {
+            document.getElementById('filtersSidebar').classList.remove('show');
+            document.getElementById('filterOverlay').classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        // ==========================================
+        // UTILITIES
+        // ==========================================
+        function getTimeAgo(dateStr) {
+            if (!dateStr) return 'Yeni';
+            const now = new Date();
+            const date = new Date(dateStr);
+            const diffMs = now - date;
+            const diffMins = Math.floor(diffMs / 60000);
+            const diffHours = Math.floor(diffMs / 3600000);
+            const diffDays = Math.floor(diffMs / 86400000);
+
+            if (diffMins < 1) return 'İndicə';
+            if (diffMins < 60) return `${diffMins} dəq əvvəl`;
+            if (diffHours < 24) return `${diffHours} saat əvvəl`;
+            if (diffDays < 7) return `${diffDays} gün əvvəl`;
+            if (diffDays < 30) return `${Math.floor(diffDays / 7)} həftə əvvəl`;
+            return `${Math.floor(diffDays / 30)} ay əvvəl`;
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // ==========================================
+        // TOAST
+        // ==========================================
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const icons = {
+                success: 'fa-circle-check', error: 'fa-circle-exclamation',
+                warning: 'fa-triangle-exclamation', info: 'fa-circle-info'
+            };
+
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.innerHTML = `
+                <i class="fa-solid ${icons[type]}"></i>
+                <span>${message}</span>
+                <button onclick="this.parentElement.remove()"><i class="fa-solid fa-xmark"></i></button>
+            `;
+            container.appendChild(toast);
+
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // ==========================================
+        // SCROLL NAV
+        // ==========================================
+        window.addEventListener('scroll', () => {
+            document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 20);
+        });
+    </script>
+</body>
+</html>
